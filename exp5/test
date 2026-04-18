@@ -1,0 +1,71 @@
+#!/bin/bash
+
+echo "----- STRING OPERATIONS -----"
+echo "1. Concatenate two strings"
+echo "2. Check Palindrome"
+echo "3. Check Equal Strings"
+echo "4. Replace a substring"
+echo "5. Find position of substring"
+echo "6. Reverse a string"
+echo "-----------------------------"
+
+read -p "Enter your choice: " choice
+
+case $choice in
+
+1)
+    read -p "Enter first string: " str1
+    read -p "Enter second string: " str2
+    echo "Concatenated string: $str1$str2"
+    ;;
+
+2)
+    read -p "Enter a string: " str
+    rev=$(echo "$str" | rev)
+    if [ "$str" = "$rev" ]; then
+        echo "Palindrome"
+    else
+        echo "Not a palindrome"
+    fi
+    ;;
+
+3)
+    read -p "Enter first string: " str1
+    read -p "Enter second string: " str2
+    if [ "$str1" = "$str2" ]; then
+        echo "Strings are equal"
+    else
+        echo "Strings are not equal"
+    fi
+    ;;
+
+4)
+    read -p "Enter main string: " str
+    read -p "Enter substring to replace: " old
+    read -p "Enter new substring: " new
+    result=${str/$old/$new}
+    echo "Result: $result"
+    ;;
+
+5)
+    read -p "Enter main string: " str
+    read -p "Enter substring to find: " sub
+    pos=$(expr index "$str" "$sub")
+    if [ $pos -gt 0 ]; then
+        echo "Substring found at position: $pos"
+    else
+        echo "Substring not found"
+    fi
+    ;;
+
+6)
+    read -p "Enter a string: " str
+    rev=$(echo "$str" | rev)
+    echo "Reversed string: $rev"
+    ;;
+
+*)
+    echo "Invalid choice"
+    ;;
+esac
+
